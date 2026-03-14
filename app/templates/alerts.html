@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2>Alerts</h2>
+    <p class="text-muted mb-0">
+      Showing the most recent alerts triggered by daily price changes and 6-month moves.
+    </p>
+  </div>
+</div>
+
+{% if alerts %}
+<ul class="list-group">
+  {% for a in alerts %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <div>
+      <strong>{{ a.snapshot.ticker.symbol }}</strong>
+      <span class="badge bg-primary ms-2">{{ a.type }}</span>
+      <div class="text-muted small">
+        On {{ a.snapshot.date }} &mdash; {{ "%.2f"|format(a.actual_value or 0) }}%
+        (threshold {{ "%.2f"|format(a.threshold or 0) }}%)
+      </div>
+    </div>
+    <span class="badge bg-secondary">
+      {{ a.created_at }}
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="alert alert-info">
+  No alerts have been generated yet.
+</div>
+{% endif %}
+{% endblock %}
+

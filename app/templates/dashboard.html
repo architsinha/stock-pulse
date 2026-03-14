@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2>Daily Snapshot</h2>
+    {% if latest_date %}
+    <p class="text-muted mb-0">As of {{ latest_date }}</p>
+    {% else %}
+    <p class="text-muted mb-0">No data yet. Seed some tickers and wait for the job.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if snapshots %}
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Symbol</th>
+        <th>Close</th>
+        <th>52W High</th>
+        <th>52W Low</th>
+        <th>% vs Prev Close</th>
+        <th>% vs 6M</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in snapshots %}
+      <tr>
+        <td><strong>{{ s.ticker.symbol }}</strong></td>
+        <td>{{ "%.2f"|format(s.close_price or 0) }}</td>
+        <td>{{ "%.2f"|format(s.high_52w or 0) }}</td>
+        <td>{{ "%.2f"|format(s.low_52w or 0) }}</td>
+        <td
+          class="{% if (s.pct_change_vs_prev_close or 0) < 0 %}text-danger{% elif (s.pct_change_vs_prev_close or 0) > 0 %}text-success{% endif %}"
+        >
+          {{ "%.2f"|format(s.pct_change_vs_prev_close or 0) }}%
+        </td>
+        <td
+          class="{% if (s.pct_change_vs_6m or 0) < 0 %}text-danger{% elif (s.pct_change_vs_6m or 0) > 0 %}text-success{% endif %}"
+        >
+          {{ "%.2f"|format(s.pct_change_vs_6m or 0) }}%
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+  No snapshots found. Run the daily job or wait for the scheduled time.
+</div>
+{% endif %}
+{% endblock %}
+

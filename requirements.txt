@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+alembic
+pydantic
+python-dotenv
+APScheduler
+yfinance
+jinja2
+email-validator

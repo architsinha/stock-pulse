@@ -1,0 +1,27 @@
+body {
+  background-color: #0b1120;
+  color: #e5e7eb;
+}
+
+.navbar {
+  margin-bottom: 1.5rem;
+}
+
+.table {
+  background-color: #020617;
+}
+
+.table thead tr {
+  background-color: #020617;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  --bs-table-accent-bg: rgba(148, 163, 184, 0.06);
+}
+
+.alert,
+.list-group-item {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
