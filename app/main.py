@@ -44,9 +44,9 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
             .all()
         )
     return templates.TemplateResponse(
+        request,
         "dashboard.html",
         {
-            "request": request,
             "snapshots": snapshots,
             "latest_date": latest_date,
         },
@@ -64,9 +64,9 @@ def alerts(request: Request, db: Session = Depends(get_db)):
         .all()
     )
     return templates.TemplateResponse(
+        request,
         "alerts.html",
         {
-            "request": request,
             "alerts": alerts,
         },
     )
